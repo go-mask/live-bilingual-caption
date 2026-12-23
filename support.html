@@ -4,17 +4,20 @@
 <link rel="icon" href="icon-128.png"><link rel="stylesheet" href="site.css">
 <body class="guide"><header><a class="brand" href="./"><img src="icon-128.png" alt="" width="48" height="48">本機雙語直播字幕</a>
 <nav><a href="support.html">使用說明</a><a href="privacy.html">隱私權</a></nav></header><h1>安裝與疑難排解</h1>
-<aside>需要 Windows 11 x64、Chrome 116 以上與本機服務。下列步驟適用於 RC.10 未封裝測試版。商店版尚未發布，請勿混用安裝程式。</aside>
-<h2>下載與安裝</h2>
-<ol><li>到 <a href="https://github.com/go-mask/live-bilingual-caption/releases">GitHub Releases</a> 找到 RC.10 的 Assets。若沒有公開版本，表示尚未開放下載。請勿使用 GitHub 自動產生的 Source code 壓縮檔。</li>
-<li>下載同一版的 Windows 安裝 EXE 和 .exe.sha256。安裝程式尚未簽章。在下載資料夾開啟 PowerShell，執行 <code>Get-FileHash .\live-bilingual-caption-0.1.0-rc.10-win-x64-install.exe -Algorithm SHA256</code>，確認與校驗檔一致。來源不明或不符時不要執行。</li>
-<li>執行精靈，選新資料夾與語言。首次下載需網路，英文至少預留 2 GB；英文加日文建議 22 GB。日文會使用 Ollama，缺少時經同意下載獨立版。下載與模型暖機可能需要幾分鐘。</li></ol>
-<h2>連結 Chrome</h2>
-<ol><li>精靈會登錄本機通訊。複製畫面上的 extension 路徑，在 Chrome 網址列輸入 <code>chrome://extensions</code>。</li>
-<li>開啟「開發人員模式」，按「載入未封裝項目」，選剛才的 extension 資料夾。不要選整個安裝目錄。只載入可信來源的程式，請勿移動資料夾。</li>
-<li>點工具列上的字幕圖示，等精靈顯示雙向驗證通過。不用輸入 ID。重新連結會取代目前 Windows 帳號的舊字幕連結。</li></ol>
+<aside>適用於 Windows 11 x64、Chrome 116 以上。需要同時安裝 Chrome 商店版擴充功能與本機服務。商店尚未開放安裝時請先等待，已使用未封裝版者請勿提前切換。</aside>
+<h2>1　確認商店版擴充功能</h2>
+<p>確認你已從 Chrome 線上應用程式商店加入「本機雙語直播字幕」，項目 ID 為 <code>midiejpljhioekopjicjiackiepcndaj</code>。不必啟用開發人員模式，也不用自行輸入 ID。請勿把 RC.10 未封裝版當作商店版使用。</p>
+<h2>2　安裝 Windows 配套程式</h2>
+<p><a class="primary" href="https://github.com/go-mask/live-bilingual-caption/releases/download/v0.1.0-store.1/LiveBilingualCaption-0.1.0-Store-win-x64.exe">下載 Windows 配套程式 0.1.0　↓</a>　<a href="https://github.com/go-mask/live-bilingual-caption/releases/download/v0.1.0-store.1/LiveBilingualCaption-0.1.0-Store-win-x64.exe.sha256">SHA-256 校驗檔</a></p>
+<p>安裝程式未簽章。請確認來自本專案的 <a href="https://github.com/go-mask/live-bilingual-caption/releases/tag/v0.1.0-store.1">GitHub Releases</a>，勿下載 Source code。請在下載資料夾開啟 PowerShell，執行下列指令；若不符或來源不明，請勿執行安裝檔。</p>
+<p><code>Get-FileHash .\LiveBilingualCaption-0.1.0-Store-win-x64.exe -Algorithm SHA256</code></p>
+<p>預期 SHA-256：<br><code>527ead2564c82cde3b9cd53358467cff84cf595c2155f8a6792cf60db795c58a</code></p>
+<p>新安裝選新資料夾與語言。首次下載需網路，英文至少預留 2 GB；英文加日文建議 22 GB。日文會使用 Ollama，缺少時經同意下載獨立版。模型下載及首次暖機可能需要幾分鐘。</p>
+<h2>3　連結 Chrome</h2>
+<p>已使用 RC.10？請先停止字幕服務、匯出字幕樣式並確認商店版已可用，再停用舊擴充功能。精靈選「只連結 Chrome」並指定原產品資料夾，可保留模型。舊版的瀏覽器偏好不會自動轉移，請從商店版匯入已匯出的樣式。</p>
+<p>精靈會取代目前 Windows 帳號的舊字幕連結。看到等待驗證時，點 Chrome 工具列上的商店版字幕圖示，精靈顯示雙向驗證通過即可完成。若先選「稍後驗證」，安裝商店版後再開啟圖示。</p>
 <h2>開始觀看</h2>
 <p>按「啟動服務」，開啟有英文或日語語音的 YouTube 影片或直播。在該分頁開啟字幕選單，選來源語言、勾選播放器字幕並按「開始字幕」。可在「YouTube 字幕樣式」調整顏色與大小。切換語言前請按「停止字幕」。</p>
-<h2>沒有字幕？</h2><p>確認影片有聲音、來源語言正確且模型已安裝。先試一般 watch 頁面，不使用 Shorts、嵌入式或受保護的內容。若服務未連結，重新執行RC.10 精靈選「只連結 Chrome」，在擴充功能管理頁重新載入後再開啟字幕圖示。若已下載日語模型但測試逾時，停止服務後可選「修復既有安裝」，沿用原安裝資料夾離線驗證。日語自檢紀錄位於安裝目錄 install-japanese.log。</p>
+<h2>沒有字幕？</h2><p>確認影片有聲音、來源語言正確且模型已安裝。先試一般 watch 頁面，不使用 Shorts、嵌入式或受保護的內容。若服務未連結，重新執行商店版精靈選「只連結 Chrome」，在擴充功能管理頁重新載入後再開啟字幕圖示。若已下載日語模型但測試逾時，停止服務後可選「修復既有安裝」，沿用原安裝資料夾離線驗證。日語自檢紀錄位於安裝目錄 install-japanese.log。</p>
 <h2>OBS 與移除</h2><p>OBS 為選用。先確認本機 WebSocket 已啟用，再使用「傳送字幕至 OBS」。不想使用時可停止擷取及服務，從 Chrome 移除擴充功能，另執行安裝資料夾的 Uninstall.cmd。移除前請備份個人設定。</p>
 <footer><a href="./">回首頁</a>　·　<a href="https://github.com/go-mask/live-bilingual-caption/issues">聯絡與問題回報</a>（公開討論，請勿附上密碼、錄音、私人字幕或未遮蔽的紀錄。）</footer></body></html>
