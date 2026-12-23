@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>隱私權政策｜本機雙語直播字幕</title>
+<link rel="icon" href="icon-128.png"><link rel="stylesheet" href="site.css">
+<body class="guide"><header><a class="brand" href="./"><img src="icon-128.png" alt="" width="48" height="48">本機雙語直播字幕</a>
+<nav><a href="support.html">使用說明</a><a href="privacy.html">隱私權</a></nav></header><h1>隱私權政策</h1>
+<aside>適用於擴充功能 0.5.1 與配套本機字幕服務。語音辨識與翻譯在你的電腦完成，不會送到開發者或雲端推論服務。沒有廣告、追蹤或出售個人資料。</aside>
+<h2>何時使用哪些資料？</h2>
+<p>按「開始字幕」後，我們擷取你指定的 Chrome 分頁正在播放的音訊，保留原聲。不使用麥克風或全系統錄音。開啟播放器字幕時，會在本機檢查目前分頁網址與播放器結構，判斷是否為支援的 YouTube 頁面並加入字幕層。不建立瀏覽紀錄，也不把分頁網址送到字幕服務。</p>
+<p>音訊可能含談話或其他敏感內容。音訊以 PCM 格式透過 127.0.0.1:18765 傳給本機程式，產生原文與繁中字幕。字幕可顯示於播放器及本機字幕頁。按「停止字幕」或關閉來源可停止擷取。請只處理你有權使用的內容。</p>
+<h2>本機通訊與選用功能</h2>
+<p>安裝、更新或開啟選單時，擴充功能會透過 Chrome 原生訊息查詢服務並驗證連線，不會因此開始收音。Windows 配套程式登錄此擴充功能 ID。你可以要求啟停服務，或將本機字幕來源加入 OBS。選用 OBS 時，輸入的 WebSocket 密碼只用於本機驗證，不由本工具保存。錄影或開播會讓觀眾看到你輸出的字幕。能存取本機連接埠的其他程式可能讀取字幕，請勿公開轉發該連接埠。</p>
+<h2>儲存、刪除與分享</h2>
+<p>音訊及字幕在記憶體處理，不保存錄音或逐字稿。最後字幕可能顯示至下個來源或服務停止。Chrome 工作階段保存分頁識別碼、擷取狀態及操作結果；語言與樣式保存在本機，移除擴充功能可清除。另存的樣式、匯出的診斷資料、安裝紀錄與模型需自行刪除。診斷匯出含版本、引擎、事件時間與統計，不含音訊、網址或逐字稿，不會自動上傳。</p>
+<p>Windows 安裝精靈經同意後向 Python.org、PyPI、Hugging Face、GitHub、CSC 等來源下載所需元件，來源會收到 IP 等一般連線資訊，不會收到字幕或音訊。安裝與移除 Windows 程式獨立於 Chrome。</p>
+<p>本工具使用從 Chrome API 取得的資訊及向其他應用程式傳輸這些資訊，遵循 <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome 線上應用程式商店使用者資料政策的有限使用規定</a>。資料不會用於廣告、信用評估或與字幕無關的用途。</p>
+<h2>本網站與問題回報</h2><p>本網站未自行加入追蹤或分析程式。網站、下載與公開問題回報由 GitHub 提供；GitHub 可能處理 IP 位址等連線資訊。公開議題中的帳號與內容可被其他人看到，請勿提交敏感資料。詳見 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隱私權聲明</a>。</p>
+<footer><a href="./">回首頁</a>　·　<a href="https://github.com/go-mask/live-bilingual-caption/issues">聯絡與問題回報</a>（公開討論，請勿附上密碼、錄音、私人字幕或未遮蔽的紀錄。）</footer></body></html>
