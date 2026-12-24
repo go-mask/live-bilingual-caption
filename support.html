@@ -10,17 +10,19 @@
 <p>在商店確認名稱為「本機雙語直播字幕」，按「加到 Chrome」並確認權限。安裝後回到本頁完成第 2 步。</p>
 <p>確認你已從 Chrome 線上應用程式商店加入「本機雙語直播字幕」，項目 ID 為 <code>midiejpljhioekopjicjiackiepcndaj</code>。不必啟用開發人員模式，也不用自行輸入 ID。請勿把 RC.10 未封裝版當作商店版使用。</p>
 <h2>2　安裝 Windows 配套程式</h2>
-<p><a class="primary" href="https://github.com/go-mask/live-bilingual-caption/releases/download/v0.6.0/LiveBilingualCaption-0.6.0-Store-win-x64.exe">下載 Windows 配套程式 0.6.0　↓</a>　<a href="https://github.com/go-mask/live-bilingual-caption/releases/download/v0.6.0/LiveBilingualCaption-0.6.0-Store-win-x64.exe.sha256">SHA-256 校驗檔</a></p>
-<p>安裝程式未簽章。請確認來自本專案的 <a href="https://github.com/go-mask/live-bilingual-caption/releases/tag/v0.6.0">GitHub Releases</a>，勿下載 Source code。請在下載資料夾開啟 PowerShell，執行下列指令；若不符或來源不明，請勿執行安裝檔。</p>
-<p><code>Get-FileHash .\LiveBilingualCaption-0.6.0-Store-win-x64.exe -Algorithm SHA256</code></p>
-<p>預期 SHA-256：<br><code>5220e994770ff4cc03be213ed792a815ed4f3112a620aab301ce5e326ad4e701</code></p>
+<p><a class="primary" href="https://github.com/go-mask/live-bilingual-caption/releases/download/v0.6.1/LiveBilingualCaption-0.6.1-Store-win-x64.exe">下載 Windows 配套程式 0.6.1　↓</a>　<a href="https://github.com/go-mask/live-bilingual-caption/releases/download/v0.6.1/LiveBilingualCaption-0.6.1-Store-win-x64.exe.sha256">SHA-256 校驗檔</a></p>
+<p>安裝程式未簽章。請確認來自本專案的 <a href="https://github.com/go-mask/live-bilingual-caption/releases/tag/v0.6.1">GitHub Releases</a>，勿下載 Source code。請在下載資料夾開啟 PowerShell，執行下列指令；若不符或來源不明，請勿執行安裝檔。</p>
+<p><code>Get-FileHash .\LiveBilingualCaption-0.6.1-Store-win-x64.exe -Algorithm SHA256</code></p>
+<p>預期 SHA-256：<br><code>65f47dcf46b9058adfff4501ed60cc7f92d0960d8ef27d48f2cb2d18f02337b3</code></p>
 <p>新安裝選新資料夾與語言。首次下載需網路，英文至少預留 2 GB；英文加日文建議 22 GB。日文會使用 Ollama，缺少時經同意下載獨立版。模型下載及首次暖機可能需要幾分鐘。</p>
-<h2>3　連結 Chrome</h2>
-<p>從舊版升級：先停止舊服務並備份樣式，保留原資料夾，選新資料夾完整安裝並重新下載模型。只連結或修復無法完整升級 OBS 模組。使用未封裝版者請先停用舊擴充功能。</p>
+<h2>已有 Windows 配套？原地升級</h2>
+<p>支援完整的商店配套 0.1.0 和 0.6.0。先停止字幕及本機服務，關閉擴充功能彈窗。執行 0.6.1，精靈會從 Chrome 連結或預設位置尋找舊版；若沒找到，選「原地升級」並瀏覽至原安裝資料夾。核對路徑和版本後按「下一步」→「開始升級」。</p>
+<p>升級保留模型、設定、Python 環境、Ollama 和 Chrome 連結，不下載元件。完成後直接啟動服務。若提示檔案已變更、缺件或服務仍在執行，請先排除問題，不要覆蓋或刪除原資料夾。未封裝 RC 版與開發目錄不適用。</p>
+<h2>3　新安裝：連結 Chrome</h2>
 <p>精靈會取代目前 Windows 帳號的舊字幕連結。看到等待驗證時，點 Chrome 工具列上的商店版字幕圖示，精靈顯示雙向驗證通過即可完成。若先選「稍後驗證」，安裝商店版後再開啟圖示。</p>
 <h2>開始觀看</h2>
 <p>按「啟動服務」，開啟有英文或日語語音的 YouTube 影片或直播。在該分頁開啟字幕選單，選來源語言、勾選播放器字幕並按「開始字幕」。可在「YouTube 字幕樣式」調整顏色與大小。切換語言前請按「停止字幕」。</p>
 <h2>沒有字幕？</h2><p>確認影片有聲音、來源語言正確且模型已安裝。先試一般 watch 頁面，不使用 Shorts、嵌入式或受保護的內容。若服務未連結，重新執行商店版精靈選「只連結 Chrome」，在擴充功能管理頁重新載入後再開啟字幕圖示。若已下載日語模型但測試逾時，停止服務後可選「修復既有安裝」，沿用原安裝資料夾離線驗證。日語自檢紀錄位於安裝目錄 install-japanese.log。</p>
-<h2>選用：一鍵建立 OBS 1080p 場景</h2><p>擴充功能及 Windows 配套都需 0.6.0。若商店仍是 0.5.1，請等待更新。請複製 OBS 設定檔後再操作，因為會更改整個設定檔的基礎畫布。停止輸出，啟用 WebSocket 4455 並保留密碼驗證。</p><p>在獨立 Chrome 視窗完整顯示 YouTube 影片，停止字幕，在擴充功能設定距底、字級及背景透明度，輸入 OBS 密碼，按「建立 OBS 1080p 合成場景」，再按「開始字幕」。建場成功會記住關閉播放器疊字，單獨觀看時可重新勾選。</p><p>OBS 擷取整個視窗並依當下播放器位置裁切，可能裁掉邊緣，不辨識影片內嵌黑邊。請勿切換分頁或調整版面，離開前先隱藏視窗來源。請自行確認預覽及音訊，不會自動開播。</p>
+<h2>選用：一鍵建立 OBS 1080p 場景</h2><p>需 Chrome 擴充功能 0.6.0 與 Windows 配套 0.6.0 以上。若商店仍是 0.5.1，請等待更新。請複製 OBS 設定檔後再操作，因為會更改整個設定檔的基礎畫布。停止輸出，啟用 WebSocket 4455 並保留密碼驗證。</p><p>在獨立 Chrome 視窗完整顯示 YouTube 影片，停止字幕，在擴充功能設定距底、字級及背景透明度，輸入 OBS 密碼，按「建立 OBS 1080p 合成場景」，再按「開始字幕」。建場成功會記住關閉播放器疊字，單獨觀看時可重新勾選。</p><p>OBS 擷取整個視窗並依當下播放器位置裁切，可能裁掉邊緣，不辨識影片內嵌黑邊。請勿切換分頁或調整版面，離開前先隱藏視窗來源。請自行確認預覽及音訊，不會自動開播。</p>
 <h2>OBS 與移除</h2><p>OBS 為選用。先確認本機 WebSocket 已啟用，再使用「傳送字幕至 OBS」。不想使用時可停止擷取及服務，從 Chrome 移除擴充功能，另執行安裝資料夾的 Uninstall.cmd。移除前請備份個人設定。</p>
 <footer><a href="./">回首頁</a>　·　<a href="https://github.com/go-mask/live-bilingual-caption/issues">聯絡與問題回報</a>（公開討論，請勿附上密碼、錄音、私人字幕或未遮蔽的紀錄。）</footer></body></html>
